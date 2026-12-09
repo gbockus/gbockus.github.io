@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From a prototype to ~1M installs · Gordon Bockus</title>
+  <meta name="description" content="How a VS Code prototype became Salesforce’s AI coding assistant.">
+  <link rel="stylesheet" href="../css/site.css">
+  <!-- Analytics: GoatCounter (no cookies, no consent banner needed). -->
+  <script data-goatcounter="https://gbockus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site"><div class="wrap"><a class="name" href="../">Gordon Bockus</a><nav><a href="../#work">Work</a><a href="../#talks">Talks</a><a href="../#contact">Contact</a></nav></div></header>
+  <main class="wrap"><article>
+
+    <p class="kicker">Case study · Salesforce</p>
+    <h1>From a prototype to ~1M installs</h1>
+    <div class="summary">
+      <p><b>Role:</b> Founder and technical lead of the team</p>
+      <p><b>Result:</b> Salesforce's AI coding assistant, shipped as Einstein for Developers, then Agentforce for Developers, now Agentforce Vibes. ~1M installs on the VS Code Marketplace.</p>
+    </div>
+
+    <h2>The idea</h2>
+    <p>When large language models started to get good at code, Salesforce developers had nothing built for their platform: Apex, Lightning Web Components, and the metadata-heavy way Salesforce apps are put together. General-purpose assistants didn't know any of it. Internal access to LLMs was new and very limited, and nobody had yet decided what an AI tool for Salesforce developers should be.</p>
+
+    <h2>What I did</h2>
+    <p>I built a working prototype first: a VS Code extension wired to our early internal LLM access, showing what AI assistance built for Salesforce development could look like. A demo people can click on settles arguments that slide decks can't. That prototype became the starting point everything else was built on.</p>
+    <p>From there I founded the team and grew it from just me to ten engineers, with many partner teams contributing across the company. I led how AI was integrated into the developer tools and worked with Salesforce AI Research on simplified prompt building, so developers without AI expertise could get good results. We took it from open beta to general availability.</p>
+    <p>The product carried three names as the company's AI branding evolved, and it kept evolving as AI coding moved from autocomplete to chat to agents.</p>
+
+    <h2>What I learned</h2>
+    <ul>
+      <li><b>Prototype first.</b> The fastest way to align an organization on a new idea is to put a working version in front of it.</li>
+      <li><b>Measure adoption, not demos.</b> The tools that win are the ones developers keep using after the launch post. That shaped how we instrumented everything (see <a href="experimentation.html">measuring AI quality</a>).</li>
+      <li><b>Platform-specific context is the product.</b> A general model plus deep knowledge of the platform beats a general model alone.</li>
+    </ul>
+    <a class="back" href="../#work">← All work</a>
+  </article></main>
+  <footer><div class="wrap">© Gordon Bockus · Austin, TX · <a href="mailto:gordonbockus@gmail.com">gordonbockus@gmail.com</a></div></footer>
+</body>
+</html>

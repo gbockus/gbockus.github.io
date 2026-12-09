@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing an agent plugin suite · Gordon Bockus</title>
+  <meta name="description" content="The prototype and structure behind Salesforce’s agent skills and plugins for Claude Code and other AI coding tools.">
+  <link rel="stylesheet" href="../css/site.css">
+  <!-- Analytics: GoatCounter (no cookies, no consent banner needed). -->
+  <script data-goatcounter="https://gbockus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site"><div class="wrap"><a class="name" href="../">Gordon Bockus</a><nav><a href="../#work">Work</a><a href="../#talks">Talks</a><a href="../#contact">Contact</a></nav></div></header>
+  <main class="wrap"><article>
+
+    <p class="kicker">Case study · Salesforce</p>
+    <h1>Designing an agent plugin suite</h1>
+    <div class="summary">
+      <p><b>Role:</b> Designed and built the prototype</p>
+      <p><b>Result:</b> A team took it to general availability with the original design and structure intact. The Salesforce development plugin is now listed in <b>Anthropic's official Claude Code plugin marketplace</b>.</p>
+    </div>
+
+    <h2>The idea</h2>
+    <p>AI coding agents such as Claude Code and Codex got good fast, but they didn't know Salesforce: its metadata, its deployment model, or its conventions for Apex and Lightning Web Components. Rather than build another assistant, the better move was to teach the agents developers already used. Skills and plugins are how you do that: packaged, reusable knowledge and tools that any compatible agent can load.</p>
+
+    <h2>What I did</h2>
+    <p>As my last project in Developer Experience, I designed and built the proof of concept for a suite of Salesforce skills and plugins. The core design work was in the structure:</p>
+    <ul>
+      <li>How to split Salesforce expertise into focused, composable skills instead of one giant prompt.</li>
+      <li>How to package them as plugins that work across AI coding tools, not just one.</li>
+      <li>How to organize the repository so many teams could contribute without stepping on each other.</li>
+    </ul>
+
+    <h2>What happened next</h2>
+    <p>After I moved on, a team took the prototype to general availability, keeping the original design and much of the structure. The open-source repository has since grown to more than twenty plugins. That growth is the team's work. What I'm proud of is that the foundation held up. (<a href="https://github.com/forcedotcom/sf-skills">Repository</a> · <a href="https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/salesforce-development-overview">Docs</a>)</p>
+
+    <h2>What I learned</h2>
+    <ul>
+      <li><b>Meet developers in their tools.</b> Extending the agents people already use beats asking them to adopt a new one.</li>
+      <li><b>Structure is the product for an ecosystem.</b> Clear boundaries and conventions are what let a project grow past its first author.</li>
+    </ul>
+    <a class="back" href="../#work">← All work</a>
+  </article></main>
+  <footer><div class="wrap">© Gordon Bockus · Austin, TX · <a href="mailto:gordonbockus@gmail.com">gordonbockus@gmail.com</a></div></footer>
+</body>
+</html>

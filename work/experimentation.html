@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measuring AI quality without seeing a single prompt · Gordon Bockus</title>
+  <meta name="description" content="Shipping AI coding features under strict privacy rules: curated prompt sets, open-source feedback, and feature-gated A/B rollouts.">
+  <link rel="stylesheet" href="../css/site.css">
+  <!-- Analytics: GoatCounter (no cookies, no consent banner needed). -->
+  <script data-goatcounter="https://gbockus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site"><div class="wrap"><a class="name" href="../">Gordon Bockus</a><nav><a href="../#work">Work</a><a href="../#talks">Talks</a><a href="../#contact">Contact</a></nav></div></header>
+  <main class="wrap"><article>
+
+    <p class="kicker">Case study · Salesforce · AI coding assistant</p>
+    <h1>Measuring AI quality without seeing a single prompt</h1>
+    <div class="summary">
+      <p><b>Constraint:</b> Privacy rules meant we could not collect any user prompts or model responses.</p>
+      <p><b>What I built:</b> A shared feature-gating and blue/green rollout library, so model upgrades and feature changes shipped to a slice of users first and was judged on real usage.</p>
+    </div>
+
+    <h2>The problem</h2>
+    <p>Most AI teams learn what works by looking at what users typed and what the model sent back. We couldn't. Salesforce's privacy and AI policies ruled out storing prompt or response data, so "look at the logs" was never an option. We still had to decide which model versions to ship, how long completions should be, and whether a change made things better or worse.</p>
+
+    <h2>What we did</h2>
+    <ul>
+      <li><b>Curated prompt sets.</b> We hand-built and manually validated sets of representative prompts and used them to check behavior before changes went out.</li>
+      <li><b>An open feedback loop.</b> The extensions are open source, so GitHub issues and direct conversations with developers became a steady quality signal.</li>
+      <li><b>Online experiments on usage, not content.</b> I designed, and built with the team, a shared library for feature gating and blue/green testing on Azure Application Insights. Model upgrades and feature changes rolled out to a limited slice of users first, and we compared outcomes such as suggestion acceptance, without ever seeing what anyone wrote.</li>
+    </ul>
+
+    <h2>An example</h2>
+    <p>One experiment tested how long inline completions should be. We capped suggestions at three lines for one group and five for another. The shorter, faster completions were accepted at a much higher rate. It's a small finding with a big lesson: for inline AI, latency and focus can matter more than how much the model writes.</p>
+    <!-- Optional: add the exact numbers (about 16% vs 6% accept) only if you're comfortable publishing an internal metric while still employed. -->
+
+    <h2>What I'd do differently</h2>
+    <p>We also tried automated offline evals: scored suites that would catch regressions when a model changed. They never got the sustained investment that kind of system needs, and they didn't stick. Today I'd treat offline evals as a product with its own owner from day one: golden test sets, an LLM grader calibrated against human ratings, and the same rollout metrics tying offline scores to what users actually do.</p>
+    <a class="back" href="../#work">← All work</a>
+  </article></main>
+  <footer><div class="wrap">© Gordon Bockus · Austin, TX · <a href="mailto:gordonbockus@gmail.com">gordonbockus@gmail.com</a></div></footer>
+</body>
+</html>
