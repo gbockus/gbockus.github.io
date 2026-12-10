@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Designing an agent plugin suite · Gordon Bockus</title>
-  <meta name="description" content="The prototype and structure behind Salesforce’s agent skills and plugins for Claude Code and other AI coding tools.">
+  <meta name="description" content="Packaging Salesforce’s existing libraries and language servers, plus skills and configuration, into a Claude Code plugin, including the first use of the Apex language server outside an IDE.">
   <link rel="stylesheet" href="../css/site.css">
   <!-- Analytics: GoatCounter (no cookies, no consent banner needed). -->
   <script data-goatcounter="https://gbockus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -24,15 +24,17 @@
     <p>AI coding agents such as Claude Code and Codex got good fast, but they didn't know Salesforce: its metadata, its deployment model, or its conventions for Apex and Lightning Web Components. Rather than build another assistant, the better move was to teach the agents developers already used. Skills and plugins are how you do that: packaged, reusable knowledge and tools that any compatible agent can load.</p>
 
     <h2>What I did</h2>
-    <p>As my last project in Developer Experience, I designed and built the proof of concept for a suite of Salesforce skills and plugins. The core design work was in the structure:</p>
+    <p>As my last project in Developer Experience, I designed and built the proof of concept for a suite of Salesforce skills and plugins. The key insight was that most of what an agent needed already existed: the shared libraries and language servers (LSPs) behind Salesforce's VS Code extensions. The job was to package them for a new consumer, a Claude Code plugin, rather than rebuild them.</p>
     <ul>
-      <li>How to split Salesforce expertise into focused, composable skills instead of one giant prompt.</li>
-      <li>How to package them as plugins that work across AI coding tools, not just one.</li>
-      <li>How to organize the repository so many teams could contribute without stepping on each other.</li>
+      <li><b>Existing tooling, repackaged.</b> The plugin brings Salesforce's shared libraries and language servers to the agent, so it gets the same understanding of a Salesforce project that the IDE has.</li>
+      <li><b>First use of the Apex language server outside an IDE.</b> The TypeScript-based Apex LSP had only ever run inside an editor. The plugin gives Claude Code direct access to it.</li>
+      <li><b>Skills plus configuration.</b> The plugin combines skills (focused, composable Salesforce expertise instead of one giant prompt) with ready-made configuration for Salesforce developers, so it works out of the box.</li>
+      <li><b>A status screen.</b> One view shows the state of the supporting Salesforce open-source tools and MCP servers the plugin depends on, so developers can see at a glance what's set up and what isn't.</li>
+      <li><b>Structure built to grow.</b> The repository is organized so many teams can contribute plugins without stepping on each other.</li>
     </ul>
 
     <h2>What happened next</h2>
-    <p>After I moved on, a team took the prototype to general availability, keeping the original design and much of the structure. The open-source repository has since grown to more than twenty plugins. That growth is the team's work. What I'm proud of is that the foundation held up. (<a href="https://github.com/forcedotcom/sf-skills">Repository</a> · <a href="https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/salesforce-development-overview">Docs</a>)</p>
+    <p>After I moved on, a team took the prototype to general availability, keeping the original design and much of the structure. The open-source repository has since grown to more than twenty plugins. That growth is the team's work. What I'm proud of is that the foundation held up. (<a href="https://github.com/forcedotcom/sf-skills/tree/main/plugins/builder/salesforce-development" data-goatcounter-click="out-plugin-repo">Plugin source</a> · <a href="https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/salesforce-development-overview">Docs</a>)</p>
 
     <h2>What I learned</h2>
     <ul>
